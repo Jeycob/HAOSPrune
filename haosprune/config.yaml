@@ -1,0 +1,24 @@
+name: "HAOS Prune"
+version: "0.1.0"
+slug: haosprune
+description: "Scheduled Docker cleanup for Home Assistant OS through Supervisor repair"
+url: "https://github.com/Jeycob/HAOSPrune"
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+stage: experimental
+hassio_api: true
+hassio_role: manager
+options:
+  interval_hours: 24
+  run_on_start: false
+  skip_when_jobs_running: true
+  repair_timeout_seconds: 3600
+schema:
+  interval_hours: "int(1,720)"
+  run_on_start: bool
+  skip_when_jobs_running: bool
+  repair_timeout_seconds: "int(60,86400)"
